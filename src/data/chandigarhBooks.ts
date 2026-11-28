@@ -8,26 +8,71 @@ export interface ChandigarhBook {
   category: Exclude<BookCategory, 'All'>;
   year?: string;
   description: string;
+  asin?: string;
   searchQuery: string;
   coverImage: string;
   accentGradient: string;
 }
 
 /**
- * Replace this with your official Amazon Associates Store ID / Tracking ID
- * (e.g. 'yourname-21' for Amazon.in)
+ * Official Amazon Associates Store ID / Tracking ID
  */
 export const AMAZON_ASSOCIATE_TAG = 'b0048-21';
 
-export function buildAmazonAffiliateUrl(searchQuery: string): string {
+export function buildAmazonAffiliateUrl(book: ChandigarhBook): string {
+  if (book.asin) {
+    return `https://www.amazon.in/dp/${book.asin}?tag=${AMAZON_ASSOCIATE_TAG}`;
+  }
   const params = new URLSearchParams({
-    k: searchQuery,
+    k: book.searchQuery,
     tag: AMAZON_ASSOCIATE_TAG,
   });
   return `https://www.amazon.in/s?${params.toString()}`;
 }
 
 export const CHANDIGARH_BOOKS: ChandigarhBook[] = [
+  {
+    id: 'operation-sindoor',
+    title: "Operation SINDOOR: The Untold Story of India's Deep Strikes Inside Pakistan",
+    author: "Lt Gen KJS 'Tiny' Dhillon",
+    chandigarhConnection: 'Chandigarh / Tricity Author',
+    category: 'City & Non-Fiction',
+    year: '2025',
+    description:
+      'A definitive account of India’s military response through Operation SINDOOR, detailing the Four-Day War, strategic intelligence, and emerging rules of engagement by former DG Defence Intelligence Agency.',
+    asin: 'B0FPC97VCT',
+    searchQuery: 'Operation SINDOOR KJS Dhillon',
+    coverImage: 'https://m.media-amazon.com/images/I/61t7VJ7Z+iL._SY342_.jpg',
+    accentGradient: 'from-red-700 to-stone-900',
+  },
+  {
+    id: 'wafadari-imaandari-zimmedari',
+    title: 'Wafadari Imaandari Zimmedari',
+    author: "Lt Gen KJS 'Tiny' Dhillon",
+    chandigarhConnection: 'Chandigarh / Tricity Author',
+    category: 'City & Non-Fiction',
+    year: '2025',
+    description:
+      'Leadership lessons from the battlefield to everyday life, exploring loyalty, integrity, and responsibility through real-life army anecdotes on overcoming adversity.',
+    asin: 'B0F9XBR9DF',
+    searchQuery: 'Wafadari Imaandari Zimmedari KJS Dhillon',
+    coverImage: 'https://m.media-amazon.com/images/I/71-KzsfPAVL._SY342_.jpg',
+    accentGradient: 'from-amber-600 to-stone-900',
+  },
+  {
+    id: 'kitne-ghazi-aaye',
+    title: 'Kitne Ghazi Aaye, Kitne Ghazi Gaye',
+    author: "Lt Gen K.J.S. 'Tiny' Dhillon",
+    chandigarhConnection: 'Chandigarh / Tricity Author',
+    category: 'City & Non-Fiction',
+    year: '2023',
+    description:
+      'A candid military memoir tracing his journey to commanding the Chinar Corps (15 Corps) and serving as DG Defence Intelligence Agency across pivotal operations in Jammu & Kashmir.',
+    asin: 'B0BQWNDZWV',
+    searchQuery: 'Kitne Ghazi Aaye Kitne Ghazi Gaye KJS Dhillon',
+    coverImage: 'https://m.media-amazon.com/images/I/71HptLmHVDL._SY342_.jpg',
+    accentGradient: 'from-emerald-700 to-stone-900',
+  },
   {
     id: 'storm-in-chandigarh',
     title: 'Storm in Chandigarh',

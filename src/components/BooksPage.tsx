@@ -189,7 +189,7 @@ export const BooksPage: React.FC<BooksPageProps> = ({
 
                 <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
                   <a
-                    href={buildAmazonAffiliateUrl(book.searchQuery)}
+                    href={buildAmazonAffiliateUrl(book)}
                     target="_blank"
                     rel="nofollow sponsored noopener noreferrer"
                     className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#ff9900] to-amber-400 hover:from-[#ffad33] hover:to-amber-300 text-stone-950 font-black text-xs px-3.5 py-1.5 rounded-lg shadow-md hover:scale-[1.02] active:scale-95 transition-all"
