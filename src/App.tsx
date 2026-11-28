@@ -8,13 +8,15 @@ import { DirectoryDrawer } from './components/DirectoryDrawer';
 import { DetailModal } from './components/DetailModal';
 import { SubmitModal } from './components/SubmitModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
+import { BooksPage } from './components/BooksPage';
 import { InstagramIcon, TwitterIcon } from './components/SocialIcons';
 import { allItems } from './data/mockData';
 import { ItemData, CategoryType } from './types';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, BookOpen } from 'lucide-react';
 import { useChandigarhWeather } from './hooks/useChandigarhWeather';
 
 export const App: React.FC = () => {
+  const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname);
   const [isDirectoryOpen, setIsDirectoryOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
   const [selectedItem, setSelectedItem] = useState<ItemData | null>(null);
@@ -67,6 +69,33 @@ export const App: React.FC = () => {
   // Live weather & real-time AQI monitor
   const { temp, aqi, aqiLabel, aqiColor } = useChandigarhWeather();
 
+  const isBooksPage = currentPath.replace(/\/+$/, '') === '/books';
+
+  useEffect(() => {
+    const onPopState = () => setCurrentPath(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (isBooksPage) {
+      document.title = 'Chandigarh Authors & Books | Chandigarh Adda';
+      if (canonicalEl) canonicalEl.setAttribute('href', 'https://chandigarhadda.com/books');
+    } else {
+      document.title = 'Chandigarh Adda | The Tricity’s Premier Guide & Lifestyle Hub';
+      if (canonicalEl) canonicalEl.setAttribute('href', 'https://chandigarhadda.com/');
+    }
+  }, [isBooksPage]);
+
+  const navigateTo = (path: string) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+      setCurrentPath(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const savedItems = allItems.filter(item => savedIds.includes(item.id));
 
   const handleStartGedi = () => {
@@ -80,14 +109,16 @@ export const App: React.FC = () => {
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden select-none bg-stone-950 font-sans text-white">
       
-      {/* 0. "Start the Gedi" One-Click Autoplay Entrance Screen */}
-      <GediEntranceOverlay 
-        temp={temp}
-        aqi={aqi}
-        aqiLabel={aqiLabel}
-        onStartGedi={handleStartGedi} 
-        onEnterSilent={handleEnterSilent} 
-      />
+      {/* 0. "Start the Gedi" One-Click Autoplay Entrance Screen (homepage only) */}
+      {!isBooksPage && (
+        <GediEntranceOverlay 
+          temp={temp}
+          aqi={aqi}
+          aqiLabel={aqiLabel}
+          onStartGedi={handleStartGedi} 
+          onEnterSilent={handleEnterSilent} 
+        />
+      )}
 
       {/* 1. Rich Illustrated Painterly Sunset Background */}
       <IllustratedScene onOpenPartnerModal={() => setIsSubmitOpen(true)} />
@@ -147,52 +178,97 @@ export const App: React.FC = () => {
             <TwitterIcon className="w-4 h-4" />
           </a>
 
+          {/* Chandigarh Books Page Link */}
+          <a
+            href="/books"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo(isBooksPage ? '/' : '/books');
+            }}
+            className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border transition-all shadow-md ${
+              isBooksPage
+                ? 'bg-amber-400 text-stone-950 border-amber-300'
+                : 'bg-black/50 hover:bg-black/80 text-amber-300 border-amber-400/40'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{isBooksPage ? 'Cassette' : 'Books'}</span>
+          </a>
+
           {/* Feature Your Brand */}
           <button
             onClick={() => setIsSubmitOpen(true)}
             className="flex items-center gap-1.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg shadow-orange-600/30 transition-transform hover:scale-105"
           >
             <PlusCircle className="w-3.5 h-3.5" />
-            <span>Feature Your Brand</span>
+            <span className="hidden sm:inline">Feature Your Brand</span>
+            <span className="sm:hidden">Feature</span>
           </button>
         </div>
 
       </header>
 
-      {/* 3. Centerpiece: Stylized Retro Truck-Art Typography & Jukebox Player */}
-      <main className="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-4 py-4 sm:py-8 my-auto">
-        
-        {/* Giant Retro Shadowed Heading (Exact typography from truckplaylist.wtf) */}
-        <div className="max-w-4xl mx-auto space-y-1 sm:space-y-2 mb-4 sm:mb-6">
+      {/* 3. Centerpiece: Books Page OR Stylized Retro Truck-Art Typography & Jukebox Player */}
+      {isBooksPage ? (
+        <BooksPage
+          onBackHome={() => navigateTo('/')}
+          onOpenPartnerModal={() => setIsSubmitOpen(true)}
+        />
+      ) : (
+        <main className="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-4 py-4 sm:py-8 my-auto">
           
-          <h1 className="font-yatra text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-[#fff3dc] drop-shadow-[4px_4px_0_#d62828] filter drop-shadow-[8px_8px_0_rgba(0,0,0,0.55)] leading-none select-none">
-            ਚੰਡੀਗੜ੍ਹ ਅੱਡਾ
-          </h1>
+          {/* Giant Retro Shadowed Heading (Exact typography from truckplaylist.wtf) */}
+          <div className="max-w-4xl mx-auto space-y-1 sm:space-y-2 mb-4 sm:mb-6">
+            
+            <h1 className="font-yatra text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-[#fff3dc] drop-shadow-[4px_4px_0_#d62828] filter drop-shadow-[8px_8px_0_rgba(0,0,0,0.55)] leading-none select-none">
+              ਚੰਡੀਗੜ੍ਹ ਅੱਡਾ
+            </h1>
 
-          <div className="font-yatra text-lg sm:text-2xl md:text-3xl text-[#ffc300] tracking-wider uppercase drop-shadow-[2px_2px_0_rgba(0,0,0,0.6)] pt-1">
-            चंडीगढ़ अड्डा • CHANDIGARH ADDA
+            <div className="font-yatra text-lg sm:text-2xl md:text-3xl text-[#ffc300] tracking-wider uppercase drop-shadow-[2px_2px_0_rgba(0,0,0,0.6)] pt-1">
+              चंडीगढ़ अड्डा • CHANDIGARH ADDA
+            </div>
+
+            {/* Poetic Subtitle */}
+            <p className="font-mukta text-xs sm:text-base md:text-lg text-[#ffc300] max-w-xl mx-auto font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-relaxed pt-1">
+              Songs that play on Gedi Route. Sukhna Lake sunset. Night highway to Kasauli. Dhaba chai. Full volume.
+            </p>
+
           </div>
 
-          {/* Poetic Subtitle */}
-          <p className="font-mukta text-xs sm:text-base md:text-lg text-[#ffc300] max-w-xl mx-auto font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-relaxed pt-1">
-            Songs that play on Gedi Route. Sukhna Lake sunset. Night highway to Kasauli. Dhaba chai. Full volume.
-          </p>
+          {/* The Retro CH-01 Adda Jukebox Audio Player */}
+          <div className="w-full">
+            <AddaJukebox />
+            <CityTelemetryTicker temp={temp} aqi={aqi} aqiLabel={aqiLabel} />
+            <SponsorBadge onOpenPartnerModal={() => setIsSubmitOpen(true)} />
+          </div>
 
-        </div>
-
-        {/* The Retro CH-01 Adda Jukebox Audio Player */}
-        <div className="w-full">
-          <AddaJukebox />
-          <CityTelemetryTicker temp={temp} aqi={aqi} aqiLabel={aqiLabel} />
-          <SponsorBadge onOpenPartnerModal={() => setIsSubmitOpen(true)} />
-        </div>
-
-      </main>
+        </main>
+      )}
 
       {/* 4. Minimal Footer (Clean & unobtrusive like truckplaylist.wtf) */}
       <footer className="relative z-30 pb-3 sm:pb-4 px-4 text-center">
-        <div className="text-[11px] sm:text-xs text-stone-300/80 drop-shadow flex items-center justify-center gap-4">
-          <span className="font-mono">chandigarhadda.com</span>
+        <div className="text-[11px] sm:text-xs text-stone-300/80 drop-shadow flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/');
+            }}
+            className="font-mono hover:text-[#ffd166] transition-colors"
+          >
+            chandigarhadda.com
+          </a>
+          <span>•</span>
+          <a
+            href="/books"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/books');
+            }}
+            className="hover:text-[#ffd166] transition-colors font-semibold"
+          >
+            Chandigarh Books
+          </a>
           <span>•</span>
           <span>The City Beautiful</span>
           <span>•</span>
