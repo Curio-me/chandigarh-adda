@@ -5,7 +5,6 @@ import {
   ExternalLink,
   MapPin,
   Search,
-  Sparkles,
   ShoppingBag,
 } from 'lucide-react';
 import {
@@ -16,7 +15,6 @@ import {
 
 interface BooksPageProps {
   onBackHome: () => void;
-  onOpenPartnerModal: () => void;
 }
 
 const CATEGORIES: BookCategory[] = [
@@ -28,7 +26,6 @@ const CATEGORIES: BookCategory[] = [
 
 export const BooksPage: React.FC<BooksPageProps> = ({
   onBackHome,
-  onOpenPartnerModal,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<BookCategory>('All');
   const [query, setQuery] = useState('');
@@ -51,21 +48,13 @@ export const BooksPage: React.FC<BooksPageProps> = ({
   return (
     <section className="relative z-20 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div className="flex items-center justify-start mb-5">
         <button
           onClick={onBackHome}
           className="inline-flex items-center gap-1.5 bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/15 text-stone-200 hover:text-amber-300 text-xs font-bold px-3.5 py-2 rounded-full transition-all shadow-md"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Cassette</span>
-        </button>
-
-        <button
-          onClick={onOpenPartnerModal}
-          className="inline-flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-full transition-all"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Submit a Tricity Author / Book</span>
         </button>
       </div>
 

@@ -212,7 +212,6 @@ export const App: React.FC = () => {
       {isBooksPage ? (
         <BooksPage
           onBackHome={() => navigateTo('/')}
-          onOpenPartnerModal={() => setIsSubmitOpen(true)}
         />
       ) : (
         <main className="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-4 py-4 sm:py-8 my-auto">
