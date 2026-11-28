@@ -69,7 +69,7 @@ export const BooksPage: React.FC<BooksPageProps> = ({
           ਚੰਡੀਗੜ੍ਹ ਕਿਤਾਬਘਰ • Chandigarh Books
         </h1>
         <p className="font-mukta text-xs sm:text-base text-stone-200/90 mt-2 drop-shadow">
-          Curated books by authors from Chandigarh &amp; the Tricity — plus iconic stories set in the City Beautiful.
+          Curated Chandigarh books &amp; Chandigarh author books — acclaimed memoirs, fiction, art history, and stories set in the City Beautiful.
         </p>
       </div>
 
@@ -194,8 +194,18 @@ export const BooksPage: React.FC<BooksPageProps> = ({
         </div>
       )}
 
+      {/* SEO Topical Section: About Chandigarh Authors & Books */}
+      <div className="mt-8 bg-black/55 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-5 text-left space-y-2">
+        <h2 className="font-bold text-sm sm:text-base text-amber-300">
+          Discover the Best Chandigarh Books &amp; Chandigarh Author Books
+        </h2>
+        <p className="text-xs text-stone-300/90 leading-relaxed">
+          From Panjab University’s literary icons like <strong className="text-white">Dr. B.N. Goswamy</strong> and acclaimed Chandigarh-raised novelists like <strong className="text-white">Kishwar Desai</strong>, to gripping military memoirs by Tricity author <strong className="text-white">Lt Gen KJS 'Tiny' Dhillon</strong> and architectural histories of Le Corbusier’s planned city, this reading list brings together essential <strong className="text-white">Chandigarh books</strong> in one place.
+        </p>
+      </div>
+
       {/* Amazon Associates Compliance Disclosure */}
-      <div className="mt-6 bg-black/50 backdrop-blur-md border border-white/10 rounded-xl px-4 py-2.5 text-center text-[11px] text-stone-400">
+      <div className="mt-4 bg-black/50 backdrop-blur-md border border-white/10 rounded-xl px-4 py-2.5 text-center text-[11px] text-stone-400">
         <span className="font-semibold text-stone-300">Affiliate Disclosure:</span>{' '}
         As an Amazon Associate, Chandigarh Adda earns from qualifying purchases at no extra cost to you.
       </div>
