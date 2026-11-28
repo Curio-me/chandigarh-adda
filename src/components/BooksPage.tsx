@@ -32,6 +32,7 @@ export const BooksPage: React.FC<BooksPageProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<BookCategory>('All');
   const [query, setQuery] = useState('');
+  const [failedCovers, setFailedCovers] = useState<Record<string, boolean>>({});
 
   const filteredBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -127,23 +128,37 @@ export const BooksPage: React.FC<BooksPageProps> = ({
               key={book.id}
               className="group bg-black/65 hover:bg-black/75 backdrop-blur-xl border border-white/10 hover:border-amber-400/40 rounded-2xl p-4 shadow-xl transition-all flex gap-4"
             >
-              {/* Stylized Book Cover Spine Card */}
-              <div
-                className={`w-20 sm:w-24 shrink-0 rounded-lg bg-gradient-to-br ${book.accentGradient} p-2.5 flex flex-col justify-between shadow-lg border border-white/15 relative overflow-hidden`}
-              >
-                <div className="absolute inset-y-0 left-0 w-1.5 bg-black/30" />
-                <span className="text-[9px] font-mono uppercase tracking-wider text-white/80 pl-1">
-                  {book.year || 'Classic'}
-                </span>
-                <div className="pl-1">
-                  <div className="font-yatra text-xs text-white leading-snug line-clamp-3">
-                    {book.title}
-                  </div>
-                  <div className="text-[9px] text-white/75 mt-1 truncate">
-                    {book.author}
+              {/* Book Cover Image (with stylized fallback if offline) */}
+              {book.coverImage && !failedCovers[book.id] ? (
+                <div className="w-24 sm:w-28 h-36 sm:h-40 shrink-0 rounded-lg overflow-hidden shadow-lg border border-white/15 bg-stone-900 relative">
+                  <img
+                    src={book.coverImage}
+                    alt={`${book.title} by ${book.author}`}
+                    loading="lazy"
+                    onError={() =>
+                      setFailedCovers((prev) => ({ ...prev, [book.id]: true }))
+                    }
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              ) : (
+                <div
+                  className={`w-24 sm:w-28 h-36 sm:h-40 shrink-0 rounded-lg bg-gradient-to-br ${book.accentGradient} p-2.5 flex flex-col justify-between shadow-lg border border-white/15 relative overflow-hidden`}
+                >
+                  <div className="absolute inset-y-0 left-0 w-1.5 bg-black/30" />
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-white/80 pl-1">
+                    {book.year || 'Classic'}
+                  </span>
+                  <div className="pl-1">
+                    <div className="font-yatra text-xs text-white leading-snug line-clamp-3">
+                      {book.title}
+                    </div>
+                    <div className="text-[9px] text-white/75 mt-1 truncate">
+                      {book.author}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Book Details & Amazon CTA */}
               <div className="flex-1 min-w-0 flex flex-col justify-between text-left">

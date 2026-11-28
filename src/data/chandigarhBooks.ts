@@ -9,6 +9,7 @@ export interface ChandigarhBook {
   year?: string;
   description: string;
   searchQuery: string;
+  coverImage: string;
   accentGradient: string;
 }
 
@@ -37,6 +38,7 @@ export const CHANDIGARH_BOOKS: ChandigarhBook[] = [
     description:
       'A classic political novel capturing the social currents, power struggles, and personal lives unfolding in newly built Chandigarh.',
     searchQuery: 'Storm in Chandigarh Nayantara Sahgal',
+    coverImage: 'https://covers.openlibrary.org/b/id/7977055-M.jpg',
     accentGradient: 'from-amber-600 to-red-700',
   },
   {
@@ -49,6 +51,7 @@ export const CHANDIGARH_BOOKS: ChandigarhBook[] = [
     description:
       'Close encounters with 101 great works of Indian miniature and Pahari art by Padma Bhushan recipient and Chandigarh legend Dr. B.N. Goswamy.',
     searchQuery: 'The Spirit of Indian Painting B N Goswamy',
+    coverImage: 'https://covers.openlibrary.org/b/id/9014176-M.jpg',
     accentGradient: 'from-emerald-700 to-teal-900',
   },
   {
@@ -61,40 +64,46 @@ export const CHANDIGARH_BOOKS: ChandigarhBook[] = [
     description:
       'Costa Book Award-winning gripping mystery following social worker Simran Singh as she uncovers dark secrets in a North Indian town.',
     searchQuery: 'Witness the Night Kishwar Desai',
+    coverImage: 'https://covers.openlibrary.org/b/id/8194333-M.jpg',
     accentGradient: 'from-purple-700 to-stone-900',
   },
   {
-    id: 'chandigarh-unmasked',
-    title: "Chandigarh Unmasked: A Young City's Harappan Past",
-    author: 'Vibhor Mohan',
-    chandigarhConnection: 'Chandigarh Journalist & Author',
+    id: 'making-of-chandigarh',
+    title: 'Chandigarh: The Making of an Indian City',
+    author: 'Ravi Kalia',
+    chandigarhConnection: 'History & Architecture of Chandigarh',
     category: 'City & Non-Fiction',
+    year: '1987',
     description:
-      'Explores the fascinating contrast between Le Corbusier’s modernist concrete city and the ancient Harappan heritage beneath its sectors.',
-    searchQuery: 'Chandigarh Unmasked Vibhor Mohan',
+      'The definitive historical account of how Le Corbusier, Albert Mayer, and Indian leaders envisioned and built the City Beautiful.',
+    searchQuery: 'Chandigarh The Making of an Indian City Ravi Kalia',
+    coverImage: 'https://covers.openlibrary.org/b/id/4603519-M.jpg',
     accentGradient: 'from-orange-600 to-amber-800',
   },
   {
-    id: 'nainsukh-of-guler',
-    title: 'Nainsukh of Guler: A Great Indian Painter from a Small Hill State',
-    author: 'Dr. B.N. Goswamy',
+    id: 'masters-indian-painting',
+    title: 'Masters of Indian Painting 1100–1900',
+    author: 'Dr. B.N. Goswamy & Milo C. Beach',
     chandigarhConnection: 'Panjab University, Chandigarh',
     category: 'Art & History',
+    year: '2011',
     description:
-      'A landmark monograph by the Chandigarh-based art historian tracing the life and mastery of 18th-century Pahari painter Nainsukh.',
-    searchQuery: 'Nainsukh of Guler B N Goswamy',
+      'Monumental survey of Indian painting masters co-authored by Chandigarh’s renowned art historian Dr. B.N. Goswamy.',
+    searchQuery: 'Masters of Indian Painting B N Goswamy',
+    coverImage: 'https://covers.openlibrary.org/b/id/13928877-M.jpg',
     accentGradient: 'from-sky-700 to-indigo-900',
   },
   {
-    id: 'darlingji-nargis-sunil-dutt',
-    title: 'Darlingji: The True Love Story of Nargis and Sunil Dutt',
+    id: 'sea-of-innocence',
+    title: 'The Sea of Innocence',
     author: 'Kishwar Desai',
-    chandigarhConnection: 'Chandigarh Author & Columnist',
-    category: 'City & Non-Fiction',
-    year: '2007',
+    chandigarhConnection: 'Chandigarh-Raised Novelist',
+    category: 'Fiction',
+    year: '2013',
     description:
-      'An intimate, deeply researched dual biography of two icons of Indian cinema, written by acclaimed Chandigarh-raised author Kishwar Desai.',
-    searchQuery: 'Darlingji Kishwar Desai',
+      'A haunting crime thriller by Chandigarh-raised author Kishwar Desai that follows Simran Singh investigating a disappearance.',
+    searchQuery: 'The Sea of Innocence Kishwar Desai',
+    coverImage: 'https://covers.openlibrary.org/b/id/10608790-M.jpg',
     accentGradient: 'from-rose-700 to-stone-900',
   },
   {
@@ -106,17 +115,20 @@ export const CHANDIGARH_BOOKS: ChandigarhBook[] = [
     description:
       'Essential volume on the artistic traditions of the Himalayan foothills close to Chandigarh, authored by Dr. B.N. Goswamy.',
     searchQuery: 'Pahari Masters B N Goswamy',
+    coverImage: 'https://covers.openlibrary.org/b/id/1129533-M.jpg',
     accentGradient: 'from-amber-700 to-stone-900',
   },
   {
-    id: 'ananda-surjit-hans',
-    title: 'Ananda: A Novel',
-    author: 'Prof. Surjit Hans',
-    chandigarhConnection: 'Chandigarh-Region Punjabi Scholar',
+    id: 'origins-of-love',
+    title: 'Origins of Love',
+    author: 'Kishwar Desai',
+    chandigarhConnection: 'Chandigarh-Raised Novelist',
     category: 'Fiction',
+    year: '2012',
     description:
-      'Literary fiction from the acclaimed Punjabi historian and scholar famed for translating all 39 volumes of Shakespeare into Punjabi.',
-    searchQuery: 'Surjit Hans books',
+      'A bold, fast-paced investigative novel exploring India’s surrogacy clinics and human resilience by Kishwar Desai.',
+    searchQuery: 'Origins of Love Kishwar Desai',
+    coverImage: 'https://covers.openlibrary.org/b/id/10187940-M.jpg',
     accentGradient: 'from-lime-700 to-emerald-900',
   },
 ];
