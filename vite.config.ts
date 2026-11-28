@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         books: resolve(__dirname, 'books.html'),
+        aqi: resolve(__dirname, 'aqi.html'),
       },
     },
   },

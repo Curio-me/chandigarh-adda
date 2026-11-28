@@ -9,6 +9,7 @@ import { DetailModal } from './components/DetailModal';
 import { SubmitModal } from './components/SubmitModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
 import { BooksPage } from './components/BooksPage';
+import { AqiPage } from './components/AqiPage';
 import { InstagramIcon, TwitterIcon } from './components/SocialIcons';
 import { allItems } from './data/mockData';
 import { ItemData, CategoryType } from './types';
@@ -67,9 +68,12 @@ export const App: React.FC = () => {
   };
 
   // Live weather & real-time AQI monitor
-  const { temp, aqi, aqiLabel, aqiColor } = useChandigarhWeather();
+  const telemetry = useChandigarhWeather();
+  const { temp, aqi, aqiLabel, aqiColor } = telemetry;
 
-  const isBooksPage = currentPath.replace(/\/+$/, '') === '/books';
+  const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+  const isBooksPage = normalizedPath === '/books';
+  const isAqiPage = normalizedPath === '/aqi';
 
   useEffect(() => {
     const onPopState = () => setCurrentPath(window.location.pathname);
@@ -80,13 +84,16 @@ export const App: React.FC = () => {
   useEffect(() => {
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (isBooksPage) {
-      document.title = 'Chandigarh Authors & Books | Chandigarh Adda';
+      document.title = 'Chandigarh Books & Chandigarh Author Books | Chandigarh Adda';
       if (canonicalEl) canonicalEl.setAttribute('href', 'https://chandigarhadda.com/books');
+    } else if (isAqiPage) {
+      document.title = 'Chandigarh AQI Today | Live Air Quality & Weather — Chandigarh Adda';
+      if (canonicalEl) canonicalEl.setAttribute('href', 'https://chandigarhadda.com/aqi');
     } else {
       document.title = 'Chandigarh Adda | The Tricity’s Premier Guide & Lifestyle Hub';
       if (canonicalEl) canonicalEl.setAttribute('href', 'https://chandigarhadda.com/');
     }
-  }, [isBooksPage]);
+  }, [isBooksPage, isAqiPage]);
 
   const navigateTo = (path: string) => {
     if (window.location.pathname !== path) {
@@ -110,7 +117,7 @@ export const App: React.FC = () => {
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden select-none bg-stone-950 font-sans text-white">
       
       {/* 0. "Start the Gedi" One-Click Autoplay Entrance Screen (homepage only) */}
-      {!isBooksPage && (
+      {!isBooksPage && !isAqiPage && (
         <GediEntranceOverlay 
           temp={temp}
           aqi={aqi}
@@ -134,14 +141,22 @@ export const App: React.FC = () => {
           <span className="text-stone-300 font-mono text-[11px] hidden sm:inline">{temp}°C SUKHNA</span>
           <span className="hidden sm:inline text-stone-500">•</span>
           
-          {/* Live AQI Pill */}
-          <div className="flex items-center gap-1 font-mono text-[11px]">
+          {/* Clickable Live AQI Pill -> /aqi */}
+          <a
+            href="/aqi"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/aqi');
+            }}
+            title="View live Chandigarh AQI & weather details"
+            className="flex items-center gap-1 font-mono text-[11px] hover:opacity-85 transition-opacity"
+          >
             <span className="text-stone-400 font-bold">AQI</span>
             <span className={`font-bold px-1.5 py-0.5 rounded border ${aqiColor}`}>
               {aqi}
             </span>
             <span className="text-stone-400 text-[10px] hidden md:inline font-medium">{aqiLabel}</span>
-          </div>
+          </a>
 
           <span className="hidden lg:inline text-stone-500">•</span>
           <span className="hidden lg:inline text-amber-400/90 font-mono text-[11px]">93.5 FM</span>
@@ -208,9 +223,14 @@ export const App: React.FC = () => {
 
       </header>
 
-      {/* 3. Centerpiece: Books Page OR Stylized Retro Truck-Art Typography & Jukebox Player */}
+      {/* 3. Centerpiece: Books Page OR AQI Page OR Stylized Retro Truck-Art Typography & Jukebox Player */}
       {isBooksPage ? (
         <BooksPage
+          onBackHome={() => navigateTo('/')}
+        />
+      ) : isAqiPage ? (
+        <AqiPage
+          telemetry={telemetry}
           onBackHome={() => navigateTo('/')}
         />
       ) : (
@@ -267,6 +287,17 @@ export const App: React.FC = () => {
             className="hover:text-[#ffd166] transition-colors font-semibold"
           >
             Chandigarh Books
+          </a>
+          <span>•</span>
+          <a
+            href="/aqi"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/aqi');
+            }}
+            className="hover:text-[#ffd166] transition-colors font-semibold"
+          >
+            Live AQI
           </a>
           <span>•</span>
           <span>The City Beautiful</span>
