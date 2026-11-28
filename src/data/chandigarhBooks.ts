@@ -17,7 +17,7 @@ export interface ChandigarhBook {
  * Replace this with your official Amazon Associates Store ID / Tracking ID
  * (e.g. 'yourname-21' for Amazon.in)
  */
-export const AMAZON_ASSOCIATE_TAG = 'chandigarhadda-21';
+export const AMAZON_ASSOCIATE_TAG = 'b0048-21';
 
 export function buildAmazonAffiliateUrl(searchQuery: string): string {
   const params = new URLSearchParams({
